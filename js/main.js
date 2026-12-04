@@ -7,6 +7,8 @@ import { initCar, updateCar } from './car.js';
 import { updateUI } from './ui.js';
 import { initPlaces, tickPlaces } from './places.js';
 import { tickFps } from './menu.js';
+import { game } from './state.js';
+window.__game = game; // zum Testen
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

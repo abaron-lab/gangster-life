@@ -27,7 +27,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] 5. Eigenes Auto: "Auto öffnen", einsteigen, fahren, aussteigen
 - [x] 6. Bank mit Waffe ausrauben, Geld in Tasche (Limit), Tresor zuhause
 - [x] 7. Menü oben links (Waffen, Auto wechseln, Shop)
-- [ ] 8. Autohaus: Auto kaufen
+- [x] 8. Autohaus: Auto kaufen
 - [ ] 9. Tod und Respawn mit Verlust, Speichern in `localStorage`
 
 ### Stufe 2: Ausbau (Tag 2 und 3)
