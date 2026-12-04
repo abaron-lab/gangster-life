@@ -13,6 +13,7 @@ import { updateLife } from './life.js';
 import { initNPC, updateNPC } from './npc.js';
 import { initPolice, updatePolice } from './police.js';
 import { tickShops } from './shop.js';
+import { initNeeds, updateNeeds } from './needs.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -39,6 +40,7 @@ initPlaces();
 initCar(scene);
 initNPC(scene);
 initPolice(scene);
+initNeeds();
 initCombat(scene);
 
 function resize() {
@@ -52,7 +54,7 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
   const inp = pollInput();
-  updatePlayer(dt, inp);
+  updatePlayer(dt, inp, updateNeeds(dt));
   updateCar(dt, inp);
   updateNPC(dt);
   updatePolice(dt);

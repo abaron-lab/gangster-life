@@ -8,6 +8,7 @@ const STEP = BLOCK + ROAD;
 
 export const colliders = [];
 export const BOUND = 180;
+export const springs = [new THREE.Vector3(7.5, 0, -7.5), new THREE.Vector3(-7.5, 0, 7.5)];
 export const JAIL = { x: 140, z: -140 };
 
 // Besondere Gebäude an der Hauptstraße (x = 0). Tür zeigt zur Straße.
@@ -120,6 +121,16 @@ export function buildWorld(scene) {
   });
   scene.add(tr, cr);
 
+  // Trinkwasser-Quellen (Brunnen)
+  for (const sp of springs) {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 0.9, 12), new THREE.MeshLambertMaterial({ color: 0x9a9aa0 }));
+    base.position.set(sp.x, 0.65, sp.z); scene.add(base);
+    const water = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.1, 12), new THREE.MeshBasicMaterial({ color: 0x4aa8ff }));
+    water.position.set(sp.x, 1.12, sp.z); scene.add(water);
+    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.8, 0.4), new THREE.MeshLambertMaterial({ color: 0x9a9aa0 }));
+    pil.position.set(sp.x, 1.6, sp.z); scene.add(pil);
+    colliders.push({ minX: sp.x - 1.7, maxX: sp.x + 1.7, minZ: sp.z - 1.7, maxZ: sp.z + 1.7 });
+  }
   // Gefängnis-Zelle weit draußen
   const jm = new THREE.MeshLambertMaterial({ color: 0x777780 }), bm = new THREE.MeshLambertMaterial({ color: 0x222222 });
   const floor = new THREE.Mesh(new THREE.BoxGeometry(30, 0.3, 30), jm); floor.position.set(JAIL.x, 0.15, JAIL.z); scene.add(floor);
