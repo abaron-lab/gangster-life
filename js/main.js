@@ -14,6 +14,7 @@ import { initNPC, updateNPC } from './npc.js';
 import { initPolice, updatePolice } from './police.js';
 import { tickShops } from './shop.js';
 import { initNeeds, updateNeeds } from './needs.js';
+import { updateDayNight } from './daynight.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -28,7 +29,9 @@ scene.background = new THREE.Color(0x87ceeb);
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x556655, 1.2));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x556655, 1.2);
+scene.add(hemi);
+scene.fog = new THREE.Fog(0x87ceeb, 150, 380);
 const sun = new THREE.DirectionalLight(0xffffff, 1.5);
 sun.position.set(10, 20, 5);
 scene.add(sun);
@@ -60,6 +63,7 @@ renderer.setAnimationLoop(() => {
   updatePolice(dt);
   updateCombat(dt, inp, camera);
   updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
+  updateDayNight(dt, scene, hemi, sun);
   updateLife(dt);
   tickFps();
   tickPlaces(dt);

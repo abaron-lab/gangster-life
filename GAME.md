@@ -38,7 +38,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] 14. Supermarkt und Juwelier ausrauben
 - [x] 15. Werkstatt: Auto-Upgrades, Waffenladen, Taschen kaufen
 - [x] 16. Hunger und Durst, Quelle
-- [ ] 17. Tag und Nacht
+- [x] 17. Tag und Nacht
 - [ ] 18. Fluss mit Brücke
 
 ### Stufe 3: Später, jeweils als kleiner Prototyp (ein Subagent pro Punkt)
