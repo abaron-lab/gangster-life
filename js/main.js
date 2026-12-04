@@ -17,6 +17,7 @@ import { initNeeds, updateNeeds } from './needs.js';
 import { updateDayNight } from './daynight.js';
 import { buildRiver, updateRiver } from './river.js';
 import { initGondola, updateGondola } from './gondola.js';
+import { initBoat, updateBoat } from './boat.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -48,6 +49,7 @@ initNPC(scene);
 initPolice(scene);
 initNeeds();
 initGondola(scene);
+initBoat(scene);
 initCombat(scene);
 
 function resize() {
@@ -64,10 +66,11 @@ renderer.setAnimationLoop(() => {
   updatePlayer(dt, inp, updateNeeds(dt) * updateRiver(dt));
   updateCar(dt, inp);
   updateGondola(dt);
+  updateBoat(dt, inp);
   updateNPC(dt);
   updatePolice(dt);
   updateCombat(dt, inp, camera);
-  updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
+  updateCamera(camera, player.pos, inp, (player.vehicle || player.riding) ? 16 : 12);
   updateDayNight(dt, scene, hemi, sun);
   updateLife(dt);
   tickFps();
