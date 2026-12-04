@@ -7,7 +7,14 @@ const N = 4;        // 4 x 4 Blöcke
 const STEP = BLOCK + ROAD;
 
 export const colliders = [];
-export const BOUND = 180;
+export const mats = { grass: new THREE.MeshLambertMaterial({ color: 0x6fbf5f }), crown: new THREE.MeshLambertMaterial({ color: 0x2f8f3f }) };
+export const BOUND = 320;
+export const mountains = []; // { x, z, R, H }: runde Berge, begehbar
+export function heightAt(x, z) {
+  let h = 0;
+  for (const m of mountains) { const d = Math.hypot(x - m.x, z - m.z); if (d < m.R) h = Math.max(h, m.H * (1 - d / m.R)); }
+  return h;
+}
 export const waterBoxes = []; // für Autos unpassierbar (Fluss)
 export const springs = [new THREE.Vector3(7.5, 0, -7.5), new THREE.Vector3(-7.5, 0, 7.5)];
 export const JAIL = { x: 140, z: -140 };
@@ -42,6 +49,7 @@ function buildSpecial(scene, sp, px, pz) {
   colliders.push({ minX: px - 6, maxX: px + 6, minZ: pz - 6, maxZ: pz + 6 });
 }
 
+export let roofMesh = null;
 let seed = 12345;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -50,7 +58,7 @@ export function buildWorld(scene) {
   const half = size / 2;
 
   // Wiese
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: 0x6fbf5f }));
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), mats.grass);
   grass.rotation.x = -Math.PI / 2;
   scene.add(grass);
 
@@ -109,11 +117,12 @@ export function buildWorld(scene) {
     rm.setColorAt(i, col.setHex(0x8a4b3a));
   });
   houses.forEach(h => colliders.push({ minX: h.x - h.w / 2, maxX: h.x + h.w / 2, minZ: h.z - h.d / 2, maxZ: h.z + h.d / 2 }));
+  roofMesh = rm;
   scene.add(hm, rm);
 
   // Bäume: Stamm + Krone
   const tr = new THREE.InstancedMesh(boxGeo, new THREE.MeshLambertMaterial({ color: 0x7a5230 }), trees.length);
-  const cr = new THREE.InstancedMesh(boxGeo, new THREE.MeshLambertMaterial({ color: 0x2f8f3f }), trees.length);
+  const cr = new THREE.InstancedMesh(boxGeo, mats.crown, trees.length);
   trees.forEach(([x, z], i) => {
     m.compose(new THREE.Vector3(x, 1.7, z), new THREE.Quaternion(), new THREE.Vector3(1, 3, 1));
     tr.setMatrixAt(i, m);

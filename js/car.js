@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { carDef, game, addWanted } from './state.js';
 import { player } from './player.js';
-import { resolve } from './world.js';
+import { resolve, heightAt } from './world.js';
 import { setYaw, getYaw } from './camera.js';
 import { registerAction, toast, showCarControls } from './ui.js';
 
@@ -39,7 +39,7 @@ export function initCar(scene) {
   spawnCar(game.carId, 2, 26, 0);
   registerAction(() => {
     if (player.vehicle) return { label: 'Aussteigen', run: exitCar };
-    if (player.pos.distanceTo(car.pos) < 7) return { label: 'Auto öffnen und einsteigen', run: enterCar };
+    if (!player.riding && player.pos.distanceTo(car.pos) < 7) return { label: 'Auto öffnen und einsteigen', run: enterCar };
   });
 }
 export function stealCar(id, x, z, h) {
@@ -73,6 +73,7 @@ export function updateCar(dt, inp) {
   car.pos.x += Math.sin(car.heading) * car.speed * dt;
   car.pos.z += Math.cos(car.heading) * car.speed * dt;
   if (resolve(car.pos, 2.2)) car.speed *= -0.3; // Bums
+  car.pos.y = heightAt(car.pos.x, car.pos.z);
   car.mesh.position.copy(car.pos); car.mesh.rotation.y = car.heading;
   if (player.vehicle) {
     player.pos.copy(car.pos);

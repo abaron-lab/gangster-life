@@ -36,7 +36,7 @@ export function initPolice(scene) { sceneRef = scene; }
 
 function arrest() {
   game.weapons = []; game.jailT = 20 + 10 * game.wanted; game.wanted = 0;
-  player.vehicle = null; player.figure.visible = true; car.speed = 0; arrestT = 0;
+  player.vehicle = null; player.riding = null; player.figure.visible = true; car.speed = 0; arrestT = 0;
   player.pos.set(JAIL.x, 0, JAIL.z); player.figure.position.copy(player.pos);
   for (const c of cops) sceneRef.remove(c.mesh); cops.length = 0;
   toast('Festgenommen! Waffen weg.', 3); saveGame();

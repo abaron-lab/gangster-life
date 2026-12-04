@@ -41,7 +41,7 @@ const handlers = {
 
 export function initPlaces() {
   registerAction(() => {
-    if (player.vehicle) return null;
+    if (player.vehicle || player.riding) return null;
     for (const sp of specials) {
       if (!sp.door || player.pos.distanceTo(sp.door) > 5) continue;
       return (handlers[sp.id] || (() => shopAction(sp)))();

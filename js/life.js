@@ -20,7 +20,7 @@ export function damagePlayer(n) {
 export function die(msg) {
   const lost = Math.floor(game.money * LOSS);
   game.money -= lost; game.weapons = []; game.hp = 100; game.wanted = 0;
-  player.vehicle = null; player.figure.visible = true; car.speed = 0; showCarControls(false);
+  player.vehicle = null; player.riding = null; player.figure.visible = true; car.speed = 0; showCarControls(false);
   const h = specials.find(s => s.id === 'home').door;
   player.pos.set(h.x, 0, h.z);
   overlay.innerHTML = `${msg}<br><small style="font-size:18px">Waffen weg, ${lost} Euro verloren.<br>Dein Tresor ist sicher.</small>`;

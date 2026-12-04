@@ -16,6 +16,7 @@ import { tickShops } from './shop.js';
 import { initNeeds, updateNeeds } from './needs.js';
 import { updateDayNight } from './daynight.js';
 import { buildRiver, updateRiver } from './river.js';
+import { initGondola, updateGondola } from './gondola.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -28,11 +29,11 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb);
 
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 900);
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0x556655, 1.2);
 scene.add(hemi);
-scene.fog = new THREE.Fog(0x87ceeb, 150, 380);
+scene.fog = new THREE.Fog(0x87ceeb, 200, 560);
 const sun = new THREE.DirectionalLight(0xffffff, 1.5);
 sun.position.set(10, 20, 5);
 scene.add(sun);
@@ -46,6 +47,7 @@ initCar(scene);
 initNPC(scene);
 initPolice(scene);
 initNeeds();
+initGondola(scene);
 initCombat(scene);
 
 function resize() {
@@ -61,6 +63,7 @@ renderer.setAnimationLoop(() => {
   const inp = pollInput();
   updatePlayer(dt, inp, updateNeeds(dt) * updateRiver(dt));
   updateCar(dt, inp);
+  updateGondola(dt);
   updateNPC(dt);
   updatePolice(dt);
   updateCombat(dt, inp, camera);

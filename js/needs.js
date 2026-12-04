@@ -7,7 +7,7 @@ import { setFoodRows } from './shop.js';
 // Hunger und Durst. Leere Anzeige = langsamer laufen.
 export function initNeeds() {
   registerAction(() => {
-    if (player.vehicle) return null;
+    if (player.vehicle || player.riding) return null;
     for (const s of springs) if (player.pos.distanceTo(s) < 5) return { label: 'Wasser trinken (Quelle)', run() {
       game.thirst = Math.min(100, game.thirst + 60); toast('Frisches Quellwasser! 💧'); } };
   });
