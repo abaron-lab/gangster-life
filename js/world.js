@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Kleinstadt aus Blöcken: Straßen im Raster, Häuser, Bäume, Boden.
 const BLOCK = 40;   // Größe eines Häuserblocks
-const ROAD = 10;    // Straßenbreite
+const ROAD = 1;    // Straßenbreite
 const N = 4;        // 4 x 4 Blöcke
 const STEP = BLOCK + ROAD;
 
