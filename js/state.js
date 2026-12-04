@@ -10,8 +10,9 @@ export const game = {
   weapons: [], ownedCars: ['kaefer'], carId: 'kaefer',
   hunger: 100, thirst: 100, wanted: 0,
   mask: false, upgrades: { speed: 0, armor: 0 }, loot: 0,
-  hp: 100, gotStarter: false, jailUntil: 0, time: 8 * 60, // Uhrzeit in Spielminuten
+  hp: 100, gotStarter: false, jailUntil: 0, crimeAgo: 99, time: 8 * 60, // Uhrzeit in Spielminuten
 };
 export const BAGS = [200, 500, 1500, 5000];
 export const WEAPONS = { pistole: { name: 'Pistole', price: 300 }, gewehr: { name: 'Gewehr', price: 900 } };
 export const LOSS = 0.25; // Anteil des Taschengeldes, der beim Tod verloren geht
+export function addWanted(n) { game.wanted = Math.min(5, game.wanted + n); game.crimeAgo = 0; }

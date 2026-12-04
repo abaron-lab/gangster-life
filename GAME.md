@@ -32,7 +32,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 
 ### Stufe 2: Ausbau (Tag 2 und 3)
 - [x] 10. Verkehr und Passanten als NPCs, gute und böse
-- [ ] 11. Kämpfen per Tippen, Auto-Zielen, K.O.
+- [x] 11. Kämpfen per Tippen, Auto-Zielen, K.O.
 - [ ] 12. Fremde Autos klauen, Auto verkaufen
 - [ ] 13. Polizei mit Fahndungslevel und Verfolgung, Maske, Gefängnis
 - [ ] 14. Supermarkt und Juwelier ausrauben

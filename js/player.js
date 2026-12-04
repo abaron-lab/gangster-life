@@ -3,7 +3,7 @@ import { makeFigure, animateFigure } from './figure.js';
 import { resolve } from './world.js';
 import { getYaw } from './camera.js';
 
-export const player = { figure: makeFigure(), pos: new THREE.Vector3(0, 0, 5), speed: 12, vehicle: null };
+export const player = { figure: makeFigure(), pos: new THREE.Vector3(0, 0, 5), speed: 12, vehicle: null, attackT: 0 };
 player.figure.position.copy(player.pos);
 
 export function initPlayer(scene) { scene.add(player.figure); }
@@ -28,4 +28,5 @@ export function updatePlayer(dt, inp, slow = 1) {
   }
   player.figure.position.copy(player.pos);
   animateFigure(player.figure, dt, moving);
+  if (player.attackT > 0) { player.attackT -= dt; player.figure.userData.armR.rotation.x = -1.6; }
 }

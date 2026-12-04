@@ -11,6 +11,7 @@ import { game } from './state.js';
 import { loadGame } from './save.js';
 import { updateLife } from './life.js';
 import { initNPC, updateNPC } from './npc.js';
+import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
 
@@ -35,6 +36,7 @@ initPlayer(scene);
 initPlaces();
 initCar(scene);
 initNPC(scene);
+initCombat(scene);
 
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -50,6 +52,7 @@ renderer.setAnimationLoop(() => {
   updatePlayer(dt, inp);
   updateCar(dt, inp);
   updateNPC(dt);
+  updateCombat(dt, inp, camera);
   updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
   updateLife(dt);
   tickFps();

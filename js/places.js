@@ -1,4 +1,4 @@
-import { game } from './state.js';
+import { game, addWanted } from './state.js';
 import { player } from './player.js';
 import { specials } from './world.js';
 import { registerAction, toast } from './ui.js';
@@ -33,7 +33,7 @@ const handlers = {
       if (bankCooldown > 0) return toast('Die Kasse ist noch leer. Komm später wieder.');
       bankCooldown = 90;
       const got = addLoot(150 + Math.random() * 300);
-      game.wanted = Math.min(5, game.wanted + 2);
+      addWanted(2);
       toast(got > 0 ? `Beute: ${Math.floor(got)} Euro! Die Polizei kommt!` : 'Tasche voll! Die Beute bleibt liegen.');
     } };
   },
