@@ -5,7 +5,7 @@ import { registerAction, toast } from './ui.js';
 import { shopAction } from './shop.js';
 
 // Orte an der Hauptstraße: Zuhause, Bank usw. Aktion erscheint an der Tür.
-let bankCooldown = 0, gotStarter = false;
+let bankCooldown = 0;
 export const tickPlaces = dt => { if (bankCooldown > 0) bankCooldown -= dt; };
 
 export function addLoot(amount) {
@@ -17,8 +17,8 @@ export const hasWeapon = () => game.weapons.length > 0;
 
 const handlers = {
   home() {
-    if (!gotStarter && !hasWeapon()) return { label: 'Schublade öffnen', run() {
-      gotStarter = true; game.weapons.push('pistole'); toast('Alte Pistole gefunden! Jetzt kannst du Überfälle machen.'); } };
+    if (!game.gotStarter && !hasWeapon()) return { label: 'Schublade öffnen', run() {
+      game.gotStarter = true; game.weapons.push('pistole'); toast('Alte Pistole gefunden! Jetzt kannst du Überfälle machen.'); } };
     if (game.money > 0) return { label: 'Tresor: Geld einzahlen', run() {
       game.safe += game.money; toast(`${Math.floor(game.money)} Euro im Tresor. Sicher!`); game.money = 0; } };
     if (game.safe > 0) return { label: 'Tresor: Geld abheben', run() {

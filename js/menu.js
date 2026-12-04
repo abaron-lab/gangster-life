@@ -3,6 +3,7 @@ import { game, CARS, WEAPONS, BAGS } from './state.js';
 import { player } from './player.js';
 import { spawnCar, car } from './car.js';
 import { specials } from './world.js';
+import { resetGame } from './save.js';
 import { menuBtn, openPanel, closePanel, panelOpen, toast, fpsEl } from './ui.js';
 
 let showFps = false;
@@ -15,6 +16,7 @@ function main() {
     { label: '🛒 Shop-Übersicht', run: () => openPanel('Läden', shops) },
     { label: '👜 Taschen', run: () => openPanel('Taschen', bags) },
     { label: showFps ? '📈 FPS-Anzeige: an' : '📈 FPS-Anzeige: aus', run: () => { showFps = !showFps; fpsEl.style.display = showFps ? 'block' : 'none'; } },
+    { label: '🗑 Neues Spiel', sub: 'Löscht den Spielstand', run: () => { if (confirm('Wirklich alles löschen?')) resetGame(); } },
   ];
 }
 const cars = () => game.ownedCars.map(id => ({

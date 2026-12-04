@@ -8,7 +8,10 @@ import { updateUI } from './ui.js';
 import { initPlaces, tickPlaces } from './places.js';
 import { tickFps } from './menu.js';
 import { game } from './state.js';
+import { loadGame } from './save.js';
+import { updateLife } from './life.js';
 window.__game = game; // zum Testen
+loadGame();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -45,6 +48,7 @@ renderer.setAnimationLoop(() => {
   updatePlayer(dt, inp);
   updateCar(dt, inp);
   updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
+  updateLife(dt);
   tickFps();
   tickPlaces(dt);
   updateUI(dt);

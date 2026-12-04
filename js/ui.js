@@ -61,7 +61,7 @@ export function updateUI(dt) {
   if (toastT > 0 && (toastT -= dt) <= 0) toastEl.style.opacity = 0;
   const h = Math.floor(game.time / 60) % 24, m = Math.floor(game.time % 60);
   hud.innerHTML = `<span class="pill">💰 ${Math.floor(game.money)}/${game.bag}</span>` +
-    `<span class="pill">🍔 ${Math.round(game.hunger)}</span><span class="pill">💧 ${Math.round(game.thirst)}</span>` +
+    `<span class="pill">❤ ${Math.round(game.hp)}</span><span class="pill">🍔 ${Math.round(game.hunger)}</span><span class="pill">💧 ${Math.round(game.thirst)}</span>` +
     `<span class="pill">⭐ ${'★'.repeat(game.wanted)}${'☆'.repeat(5 - game.wanted)}</span>` +
     `<span class="pill">🕒 ${h}:${String(m).padStart(2, '0')}</span>`;
 }
