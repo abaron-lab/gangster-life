@@ -22,7 +22,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 ### Stufe 1: Kern (Tag 1)
 - [x] 1. Projektgerüst: `index.html`, three.js lokal, leere Szene, läuft auf GitHub Pages
 - [x] 2. Kleinstadt aus Blöcken: Straßen, Häuser, Boden
-- [ ] 3. Eingabe: Desktop und Touch, Kamera hinter dem Spieler
+- [x] 3. Eingabe: Desktop und Touch, Kamera hinter dem Spieler
 - [ ] 4. Spielfigur läuft (Roblox-Figur aus Quadern)
 - [ ] 5. Eigenes Auto: "Auto öffnen", einsteigen, fahren, aussteigen
 - [ ] 6. Bank mit Waffe ausrauben, Geld in Tasche (Limit), Tresor zuhause
