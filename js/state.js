@@ -16,3 +16,9 @@ export const BAGS = [200, 500, 1500, 5000];
 export const WEAPONS = { pistole: { name: 'Pistole', price: 300 }, gewehr: { name: 'Gewehr', price: 900 } };
 export const LOSS = 0.25; // Anteil des Taschengeldes, der beim Tod verloren geht
 export function addWanted(n) { game.wanted = Math.min(5, game.wanted + n); game.crimeAgo = 0; }
+// Auto-Daten; geklaute Autos heißen 'stolen:FARBE'
+export function carDef(id) {
+  if (CARS[id]) return CARS[id];
+  return { name: 'Geklauter Wagen', color: parseInt(id.split(':')[1], 16), max: 30, acc: 16, price: 600, stolen: true };
+}
+export const sellPrice = id => carDef(id).stolen ? 300 : Math.floor(carDef(id).price / 2);

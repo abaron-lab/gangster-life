@@ -5,6 +5,8 @@ import { peds, traffic } from './npc.js';
 import { toast } from './ui.js';
 import { setKO } from './figure.js';
 import { addLoot } from './places.js';
+import { stealCar } from './car.js';
+import { registerAction } from './ui.js';
 
 // Kämpfen: Tippen/Klicken auf eine Figur. Ohne Treffer: Auto-Zielen auf den nächsten Gegner.
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -17,6 +19,13 @@ export function initCombat(scene) {
   tracer.visible = false; scene.add(tracer);
   for (const p of peds) p.figure.traverse(o => o.userData.owner = p);
   for (const t of traffic) t.mesh.traverse(o => o.userData.owner = t);
+  registerAction(() => {
+    if (player.vehicle) return null;
+    for (const t of traffic) if (t.ko > 1e8 && !t.stolen && t.pos.distanceTo(player.pos) < 6) return { label: 'Auto klauen', run() {
+      t.stolen = true; t.respawn = 25; t.mesh.visible = false;
+      stealCar('stolen:' + t.color.toString(16).padStart(6, '0'), t.pos.x, t.pos.z, t.heading);
+    } };
+  });
 }
 const bestGun = () => game.weapons.includes('gewehr') ? 'gewehr' : game.weapons.includes('pistole') ? 'pistole' : null;
 const alive = o => o.ko <= 0 && !o.stolen;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CARS, game } from './state.js';
+import { carDef, game, addWanted } from './state.js';
 import { player } from './player.js';
 import { resolve } from './world.js';
 import { setYaw, getYaw } from './camera.js';
@@ -11,7 +11,7 @@ const mat = c => new THREE.MeshLambertMaterial({ color: c });
 
 // Auto aus Quadern: Karosserie, Kabine, 4 Räder, Scheinwerfer
 export function makeCarMesh(color) {
-  const g = new THREE.Group();
+  const g = new THREE.Group(); g.userData.color = color;
   const add = (geo, c, sx, sy, sz, x, y, z) => {
     const m = new THREE.Mesh(geo, mat(c)); m.scale.set(sx, sy, sz); m.position.set(x, y, z); g.add(m); return m;
   };
@@ -29,7 +29,7 @@ let sceneRef;
 
 export function spawnCar(id, x, z, h) {
   if (car.mesh) sceneRef.remove(car.mesh);
-  car.id = id; car.mesh = makeCarMesh(CARS[id].color);
+  car.id = id; car.mesh = makeCarMesh(carDef(id).color);
   car.pos.set(x, 0, z); car.heading = h; car.speed = 0;
   car.mesh.position.copy(car.pos); car.mesh.rotation.y = h;
   sceneRef.add(car.mesh);
@@ -42,10 +42,14 @@ export function initCar(scene) {
     if (player.pos.distanceTo(car.pos) < 7) return { label: 'Auto öffnen und einsteigen', run: enterCar };
   });
 }
+export function stealCar(id, x, z, h) {
+  game.ownedCars.push(id); game.carId = id; addWanted(1);
+  spawnCar(id, x, z, h); enterCar(); toast('Auto geklaut! Weg hier!');
+}
 function enterCar() {
   player.vehicle = car; player.figure.visible = false;
   setYaw(car.heading + Math.PI); showCarControls(true);
-  toast('Einsteigen: ' + CARS[car.id].name);
+  toast('Einsteigen: ' + carDef(car.id).name);
 }
 function exitCar() {
   player.vehicle = null; player.figure.visible = true; car.speed = 0; showCarControls(false);
@@ -56,7 +60,7 @@ function exitCar() {
 
 export function updateCar(dt, inp) {
   if (!car.mesh) return;
-  const def = CARS[car.id], max = def.max * (1 + 0.1 * game.upgrades.speed);
+  const def = carDef(car.id), max = def.max * (1 + 0.1 * game.upgrades.speed);
   if (player.vehicle) {
     const gas = inp.y;
     if (gas > 0.05) car.speed += def.acc * gas * dt;

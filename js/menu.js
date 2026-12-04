@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { game, CARS, WEAPONS, BAGS } from './state.js';
+import { game, carDef, WEAPONS } from './state.js';
 import { player } from './player.js';
 import { spawnCar, car } from './car.js';
 import { specials } from './world.js';
@@ -20,7 +20,7 @@ function main() {
   ];
 }
 const cars = () => game.ownedCars.map(id => ({
-  label: CARS[id].name + (id === game.carId ? ' ✔' : ''), sub: 'Das Auto steht dann vor dir.',
+  label: carDef(id).name + (id === game.carId ? ' ✔' : ''), sub: 'Das Auto steht dann vor dir.',
   run() {
     if (player.vehicle) return toast('Erst aussteigen!');
     game.carId = id;

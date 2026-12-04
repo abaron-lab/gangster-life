@@ -32,18 +32,21 @@ function laneOf(c, h) { // Rechtsverkehr
   const h2 = Math.round(h / (Math.PI / 2));
   return h2 === 0 ? [c - LANE, 'x'] : h2 === 2 || h2 === -2 ? [c + LANE, 'x'] : h2 === 1 ? [c + LANE, 'z'] : [c - LANE, 'z'];
 }
+function placeTraffic(t) {
+  const line = pick(ROADS), h = pick([0, Math.PI, Math.PI / 2, -Math.PI / 2]);
+  const [lane, axis] = laneOf(line, h), along = rand(-95, 95);
+  t.line = line; t.heading = h; t.speed = 0;
+  if (axis === 'x') t.pos.set(lane, 0, along); else t.pos.set(along, 0, lane);
+  t.mesh.position.copy(t.pos); t.mesh.rotation.y = h;
+}
 function spawnTraffic() {
   const colors = [0x4a90d9, 0xd94a4a, 0xf0f0f0, 0x6abf4b, 0xe3a72f, 0x9b59b6];
   const mesh = makeCarMesh(pick(colors));
   const driver = makeFigure(0x888888); driver.scale.setScalar(0.55); driver.position.set(-0.6, 0.25, 0.3);
   driver.userData.armL.visible = driver.userData.armR.visible = false; mesh.add(driver);
-  const line = pick(ROADS), h = pick([0, Math.PI, Math.PI / 2, -Math.PI / 2]);
-  const [lane, axis] = laneOf(line, h);
-  const t = { kind: 'car', mesh, driver, heading: h, line, speed: 0, maxSpeed: rand(10, 16), pos: new THREE.Vector3(), ko: 0, stolen: false };
-  const along = rand(-95, 95);
-  if (axis === 'x') t.pos.set(lane, 0, along); else t.pos.set(along, 0, lane);
-  // Straßenmitte merken: wird beim Abbiegen gebraucht
-  mesh.position.copy(t.pos); mesh.rotation.y = h; sceneRef.add(mesh); traffic.push(t);
+  const t = { kind: 'car', mesh, driver, heading: 0, line: 0, speed: 0, maxSpeed: rand(10, 16), pos: new THREE.Vector3(), ko: 0, stolen: false, respawn: 0, color: mesh.userData.color };
+  placeTraffic(t);
+  sceneRef.add(mesh); traffic.push(t);
 }
 
 export function initNPC(scene) {
@@ -114,6 +117,12 @@ const nearestRoad = v => ROADS.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v
 export function updateNPC(dt) {
   for (const p of peds) updatePed(p, dt);
   for (const t of traffic) {
+    if (t.stolen) {
+      if ((t.respawn -= dt) <= 0) { // neues Auto taucht auf
+        t.stolen = false; t.ko = 0; t.hp = 3; t.driver.visible = true; t.mesh.visible = true; placeTraffic(t);
+      }
+      continue;
+    }
     updateCarNpc(t, dt);
     t.mesh.position.lerp(t.pos, Math.min(1, dt * 8));
     let d = t.heading - t.mesh.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
