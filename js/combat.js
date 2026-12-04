@@ -75,7 +75,7 @@ export function updateCombat(dt, inp, camera) {
   for (const o of [...peds, ...traffic]) if (o.hitFlash > 0) o.hitFlash -= dt;
   if (!inp.taps.length) return;
   const tap = inp.taps[inp.taps.length - 1];
-  if (cd > 0 || player.vehicle) return;
+  if (cd > 0 || player.vehicle || game.jailT > 0) return;
   ndc.set(tap.x / innerWidth * 2 - 1, -(tap.y / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   const objs = [...peds.map(p => p.figure), ...traffic.map(t => t.mesh)];

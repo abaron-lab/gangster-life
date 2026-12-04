@@ -9,7 +9,7 @@ export const game = {
   money: 0, bag: 200, safe: 0,
   weapons: [], ownedCars: ['kaefer'], carId: 'kaefer',
   hunger: 100, thirst: 100, wanted: 0,
-  mask: false, upgrades: { speed: 0, armor: 0 }, loot: 0,
+  mask: false, hasMask: false, jailT: 0, upgrades: { speed: 0, armor: 0 }, loot: 0,
   hp: 100, gotStarter: false, jailUntil: 0, crimeAgo: 99, time: 8 * 60, // Uhrzeit in Spielminuten
 };
 export const BAGS = [200, 500, 1500, 5000];

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeFigure, animateFigure } from './figure.js';
 import { resolve } from './world.js';
 import { getYaw } from './camera.js';
+import { game } from './state.js';
 
 export const player = { figure: makeFigure(), pos: new THREE.Vector3(0, 0, 5), speed: 12, vehicle: null, attackT: 0 };
 player.figure.position.copy(player.pos);
@@ -9,7 +10,7 @@ player.figure.position.copy(player.pos);
 export function initPlayer(scene) { scene.add(player.figure); }
 
 export function updatePlayer(dt, inp, slow = 1) {
-  if (player.vehicle) return;
+  if (player.vehicle || game.jailT > 0) return;
   const yaw = getYaw();
   const dx = inp.x, dz = -inp.y, len = Math.hypot(dx, dz);
   let moving = 0;

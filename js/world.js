@@ -8,6 +8,7 @@ const STEP = BLOCK + ROAD;
 
 export const colliders = [];
 export const BOUND = 180;
+export const JAIL = { x: 140, z: -140 };
 
 // Besondere Gebäude an der Hauptstraße (x = 0). Tür zeigt zur Straße.
 export const specials = [
@@ -119,6 +120,13 @@ export function buildWorld(scene) {
   });
   scene.add(tr, cr);
 
+  // Gefängnis-Zelle weit draußen
+  const jm = new THREE.MeshLambertMaterial({ color: 0x777780 }), bm = new THREE.MeshLambertMaterial({ color: 0x222222 });
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(30, 0.3, 30), jm); floor.position.set(JAIL.x, 0.15, JAIL.z); scene.add(floor);
+  for (const [w, d, x, z] of [[30, 1, 0, -15], [30, 1, 0, 15], [1, 30, -15, 0], [1, 30, 15, 0]]) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 6, d), jm); wall.position.set(JAIL.x + x, 3, JAIL.z + z); scene.add(wall);
+  }
+  for (let i = -12; i <= 12; i += 3) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6, 0.4), bm); bar.position.set(JAIL.x + i, 3, JAIL.z + 12); scene.add(bar); }
   return { size };
 }
 

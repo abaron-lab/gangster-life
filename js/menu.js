@@ -15,6 +15,7 @@ function main() {
     { label: '🔫 Waffen', run: () => openPanel('Meine Waffen', weapons) },
     { label: '🛒 Shop-Übersicht', run: () => openPanel('Läden', shops) },
     { label: '👜 Taschen', run: () => openPanel('Taschen', bags) },
+    { label: game.mask ? '🎭 Maske: auf (unerkannt)' : '🎭 Maske: ab', sub: game.hasMask ? 'Antippen zum Wechseln' : 'Gibt es im Supermarkt', run: () => { if (game.hasMask) game.mask = !game.mask; else toast('Du hast noch keine Maske.'); } },
     { label: showFps ? '📈 FPS-Anzeige: an' : '📈 FPS-Anzeige: aus', run: () => { showFps = !showFps; fpsEl.style.display = showFps ? 'block' : 'none'; } },
     { label: '🗑 Neues Spiel', sub: 'Löscht den Spielstand', run: () => { if (confirm('Wirklich alles löschen?')) resetGame(); } },
   ];

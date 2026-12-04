@@ -55,7 +55,7 @@ addEventListener('keydown', e => { if (e.code === 'KeyE' && current) current.run
 
 export function updateUI(dt) {
   current = null;
-  for (const p of providers) { current = p(); if (current) break; }
+  if (!(game.jailT > 0)) for (const p of providers) { current = p(); if (current) break; }
   ctx.style.display = current ? 'block' : 'none';
   if (current) ctx.textContent = current.label + ' (E)';
   if (toastT > 0 && (toastT -= dt) <= 0) toastEl.style.opacity = 0;
