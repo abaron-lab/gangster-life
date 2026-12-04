@@ -10,6 +10,7 @@ import { tickFps } from './menu.js';
 import { game } from './state.js';
 import { loadGame } from './save.js';
 import { updateLife } from './life.js';
+import { initNPC, updateNPC } from './npc.js';
 window.__game = game; // zum Testen
 loadGame();
 
@@ -33,6 +34,7 @@ buildWorld(scene);
 initPlayer(scene);
 initPlaces();
 initCar(scene);
+initNPC(scene);
 
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -47,6 +49,7 @@ renderer.setAnimationLoop(() => {
   const inp = pollInput();
   updatePlayer(dt, inp);
   updateCar(dt, inp);
+  updateNPC(dt);
   updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
   updateLife(dt);
   tickFps();

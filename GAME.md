@@ -31,7 +31,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] 9. Tod und Respawn mit Verlust, Speichern in `localStorage`
 
 ### Stufe 2: Ausbau (Tag 2 und 3)
-- [ ] 10. Verkehr und Passanten als NPCs, gute und böse
+- [x] 10. Verkehr und Passanten als NPCs, gute und böse
 - [ ] 11. Kämpfen per Tippen, Auto-Zielen, K.O.
 - [ ] 12. Fremde Autos klauen, Auto verkaufen
 - [ ] 13. Polizei mit Fahndungslevel und Verfolgung, Maske, Gefängnis
