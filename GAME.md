@@ -44,7 +44,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 ### Stufe 3: Später, jeweils als kleiner Prototyp (ein Subagent pro Punkt)
 - [x] Seilbahn über die Stadt (Gondel auf fester Linie, einsteigen und mitfahren)
 - [x] Boote und Schiffe
-- [ ] Berge mit Fallschirm und Paraglider
+- [x] Berge mit Fallschirm und Paraglider
 - [ ] Jahreszeiten (Optik: Herbst, Winter, Sommer)
 
 ### Stufe 4: Wunschliste, ganz später

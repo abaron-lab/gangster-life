@@ -18,6 +18,8 @@ import { updateDayNight } from './daynight.js';
 import { buildRiver, updateRiver } from './river.js';
 import { initGondola, updateGondola } from './gondola.js';
 import { initBoat, updateBoat } from './boat.js';
+import { buildMountains } from './mountains.js';
+import { initGlide, updateGlide } from './glide.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -41,6 +43,7 @@ scene.add(sun);
 
 buildWorld(scene);
 buildRiver(scene);
+buildMountains(scene);
 
 initPlayer(scene);
 initPlaces();
@@ -50,6 +53,7 @@ initPolice(scene);
 initNeeds();
 initGondola(scene);
 initBoat(scene);
+initGlide(scene);
 initCombat(scene);
 
 function resize() {
@@ -67,6 +71,7 @@ renderer.setAnimationLoop(() => {
   updateCar(dt, inp);
   updateGondola(dt);
   updateBoat(dt, inp);
+  updateGlide(dt, inp);
   updateNPC(dt);
   updatePolice(dt);
   updateCombat(dt, inp, camera);
