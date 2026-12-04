@@ -24,7 +24,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] 2. Kleinstadt aus Blöcken: Straßen, Häuser, Boden
 - [x] 3. Eingabe: Desktop und Touch, Kamera hinter dem Spieler
 - [x] 4. Spielfigur läuft (Roblox-Figur aus Quadern)
-- [ ] 5. Eigenes Auto: "Auto öffnen", einsteigen, fahren, aussteigen
+- [x] 5. Eigenes Auto: "Auto öffnen", einsteigen, fahren, aussteigen
 - [ ] 6. Bank mit Waffe ausrauben, Geld in Tasche (Limit), Tresor zuhause
 - [ ] 7. Menü oben links (Waffen, Auto wechseln, Shop)
 - [ ] 8. Autohaus: Auto kaufen

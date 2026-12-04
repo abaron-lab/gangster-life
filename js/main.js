@@ -3,6 +3,8 @@ import { buildWorld } from './world.js';
 import { pollInput } from './input.js';
 import { player, initPlayer, updatePlayer } from './player.js';
 import { updateCamera } from './camera.js';
+import { initCar, updateCar } from './car.js';
+import { updateUI } from './ui.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -22,6 +24,7 @@ scene.add(sun);
 buildWorld(scene);
 
 initPlayer(scene);
+initCar(scene);
 
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -34,7 +37,9 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
   const inp = pollInput();
-  updateCamera(camera, player.pos, inp);
   updatePlayer(dt, inp);
+  updateCar(dt, inp);
+  updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
+  updateUI(dt);
   renderer.render(scene, camera);
 });

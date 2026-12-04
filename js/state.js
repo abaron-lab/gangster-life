@@ -1,0 +1,16 @@
+// Gemeinsamer Spielstand (wird in save.js gespeichert).
+export const CARS = {
+  kaefer:  { name: 'Käfer-ähnlicher Kleinwagen', color: 0xf2c94c, max: 28, acc: 14, price: 0 },
+  flitzer: { name: 'Roter Flitzer', color: 0xe04040, max: 40, acc: 22, price: 800 },
+  jeep:    { name: 'Grüner Geländewagen', color: 0x3f8f4f, max: 34, acc: 18, price: 500 },
+  limo:    { name: 'Schwarze Limousine', color: 0x222228, max: 46, acc: 24, price: 2000 },
+};
+export const game = {
+  money: 0, bag: 200, safe: 0,
+  weapons: [], ownedCars: ['kaefer'], carId: 'kaefer',
+  hunger: 100, thirst: 100, wanted: 0,
+  mask: false, upgrades: { speed: 0, armor: 0 }, loot: 0,
+  jailUntil: 0, time: 8 * 60, // Uhrzeit in Spielminuten
+};
+export const BAGS = [200, 500, 1500, 5000];
+export const WEAPONS = { pistole: { name: 'Pistole', price: 300 }, gewehr: { name: 'Gewehr', price: 900 } };

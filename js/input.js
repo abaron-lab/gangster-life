@@ -1,5 +1,5 @@
 // Eingabe: Desktop (Tasten + Maus) und Touch (Joystick + Wischen) automatisch.
-export const input = { x: 0, y: 0, lookX: 0, lookY: 0, action: false };
+export const input = { x: 0, y: 0, bx: 0, by: 0, lookX: 0, lookY: 0, action: false };
 const keys = {};
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
@@ -8,7 +8,7 @@ addEventListener('keyup', e => { keys[e.code] = false; });
 
 // Maus: Ziehen = Umsehen
 let dragging = false;
-addEventListener('mousedown', () => { dragging = true; });
+addEventListener('mousedown', e => { dragging = !e.target.closest('.ui'); });
 addEventListener('mouseup', () => { dragging = false; });
 addEventListener('mousemove', e => {
   if (dragging) { input.lookX += e.movementX; input.lookY += e.movementY; }
@@ -34,6 +34,7 @@ function setStick(t) {
   knob.style.transform = `translate(${dx}px,${dy}px)`;
 }
 addEventListener('touchstart', e => {
+  if (e.target.closest('.ui')) return; // Tasten selbst behandeln
   for (const t of e.changedTouches) {
     if (t.clientX < innerWidth / 2 && stick === null) { stick = t.identifier; setStick(t); }
     else if (look === null) { look = { id: t.identifier, x: t.clientX, y: t.clientY }; }
@@ -63,7 +64,7 @@ addEventListener('touchcancel', end);
 export function pollInput() {
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
   const ky = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-  const out = { x: kx || input.x, y: ky || input.y, lookX: input.lookX, lookY: input.lookY, action: input.action };
+  const out = { x: kx || input.bx || input.x, y: ky || input.by || input.y, lookX: input.lookX, lookY: input.lookY, action: input.action };
   input.lookX = 0; input.lookY = 0; input.action = false;
   return out;
 }
