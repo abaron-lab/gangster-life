@@ -6,6 +6,9 @@ const ROAD = 10;    // Straßenbreite
 const N = 4;        // 4 x 4 Blöcke
 const STEP = BLOCK + ROAD;
 
+export const colliders = [];
+export const BOUND = 180;
+
 let seed = 12345;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -70,6 +73,7 @@ export function buildWorld(scene) {
     rm.setMatrixAt(i, m);
     rm.setColorAt(i, col.setHex(0x8a4b3a));
   });
+  houses.forEach(h => colliders.push({ minX: h.x - h.w / 2, maxX: h.x + h.w / 2, minZ: h.z - h.d / 2, maxZ: h.z + h.d / 2 }));
   scene.add(hm, rm);
 
   // Bäume: Stamm + Krone
@@ -84,4 +88,22 @@ export function buildWorld(scene) {
   scene.add(tr, cr);
 
   return { size };
+}
+
+// Schiebt einen Kreis (Radius r) aus allen Gebäuden heraus. Gibt true bei Berührung.
+export function resolve(pos, r) {
+  let hit = false;
+  for (const c of colliders) {
+    const cx = Math.max(c.minX, Math.min(pos.x, c.maxX));
+    const cz = Math.max(c.minZ, Math.min(pos.z, c.maxZ));
+    const dx = pos.x - cx, dz = pos.z - cz, d2 = dx * dx + dz * dz;
+    if (d2 < r * r) {
+      hit = true;
+      if (d2 > 1e-6) { const d = Math.sqrt(d2); pos.x = cx + dx / d * r; pos.z = cz + dz / d * r; }
+      else pos.x = c.minX - r;
+    }
+  }
+  pos.x = Math.max(-BOUND, Math.min(BOUND, pos.x));
+  pos.z = Math.max(-BOUND, Math.min(BOUND, pos.z));
+  return hit;
 }

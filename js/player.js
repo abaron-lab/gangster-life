@@ -1,0 +1,31 @@
+import * as THREE from 'three';
+import { makeFigure, animateFigure } from './figure.js';
+import { resolve } from './world.js';
+import { getYaw } from './camera.js';
+
+export const player = { figure: makeFigure(), pos: new THREE.Vector3(0, 0, 5), speed: 12, vehicle: null };
+player.figure.position.copy(player.pos);
+
+export function initPlayer(scene) { scene.add(player.figure); }
+
+export function updatePlayer(dt, inp, slow = 1) {
+  if (player.vehicle) return;
+  const yaw = getYaw();
+  const dx = inp.x, dz = -inp.y, len = Math.hypot(dx, dz);
+  let moving = 0;
+  if (len > 0.05) {
+    const m = Math.min(len, 1);
+    const sx = Math.cos(yaw) * dx + Math.sin(yaw) * dz;
+    const sz = -Math.sin(yaw) * dx + Math.cos(yaw) * dz;
+    player.pos.x += sx / len * m * player.speed * slow * dt;
+    player.pos.z += sz / len * m * player.speed * slow * dt;
+    resolve(player.pos, 0.8);
+    const target = Math.atan2(sx, sz);
+    let d = target - player.figure.rotation.y;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    player.figure.rotation.y += d * Math.min(1, dt * 14);
+    moving = m;
+  }
+  player.figure.position.copy(player.pos);
+  animateFigure(player.figure, dt, moving);
+}
