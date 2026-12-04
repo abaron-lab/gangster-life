@@ -36,7 +36,7 @@ export function spawnCar(id, x, z, h) {
 }
 export function initCar(scene) {
   sceneRef = scene;
-  spawnCar(game.carId, 3, 14, 0);
+  spawnCar(game.carId, 2, 26, 0);
   registerAction(() => {
     if (player.vehicle) return { label: 'Aussteigen', run: exitCar };
     if (player.pos.distanceTo(car.pos) < 7) return { label: 'Auto öffnen und einsteigen', run: enterCar };

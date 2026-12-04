@@ -9,6 +9,36 @@ const STEP = BLOCK + ROAD;
 export const colliders = [];
 export const BOUND = 180;
 
+// Besondere Gebäude an der Hauptstraße (x = 0). Tür zeigt zur Straße.
+export const specials = [
+  { id: 'home', name: 'Zuhause', bx: 2, bz: 2, ix: 0, iz: 0, color: 0x5fa8d3 },
+  { id: 'bank', name: 'Bank', bx: 2, bz: 1, ix: 0, iz: 1, color: 0xc9c9d4 },
+  { id: 'autohaus', name: 'Autohaus', bx: 1, bz: 2, ix: 1, iz: 0, color: 0xe07b39 },
+  { id: 'supermarkt', name: 'Supermarkt', bx: 1, bz: 1, ix: 1, iz: 1, color: 0x57b560 },
+  { id: 'juwelier', name: 'Juwelier', bx: 2, bz: 3, ix: 0, iz: 0, color: 0xb98ae0 },
+  { id: 'werkstatt', name: 'Werkstatt', bx: 1, bz: 3, ix: 1, iz: 0, color: 0x777f8c },
+  { id: 'waffen', name: 'Waffenladen', bx: 2, bz: 0, ix: 0, iz: 1, color: 0x8b3a3a },
+];
+
+function signTexture(text) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d'); g.fillStyle = '#222'; g.fillRect(0, 0, 256, 64);
+  g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 128, 34); return new THREE.CanvasTexture(c);
+}
+
+function buildSpecial(scene, sp, px, pz) {
+  const fx = sp.ix === 0 ? -1 : 1;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(12, 9, 12), new THREE.MeshLambertMaterial({ color: sp.color }));
+  b.position.set(px, 4.7, pz); scene.add(b);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4, 3), new THREE.MeshLambertMaterial({ color: 0x3a2a1a }));
+  door.position.set(px + fx * 6.1, 2.2, pz); scene.add(door);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), new THREE.MeshBasicMaterial({ map: signTexture(sp.name) }));
+  sign.position.set(px + fx * 6.2, 7, pz); sign.rotation.y = fx * Math.PI / 2; scene.add(sign);
+  sp.door = new THREE.Vector3(px + fx * 9, 0, pz);
+  colliders.push({ minX: px - 6, maxX: px + 6, minZ: pz - 6, maxZ: pz + 6 });
+}
+
 let seed = 12345;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -52,6 +82,8 @@ export function buildWorld(scene) {
       for (let ix = 0; ix < 2; ix++) {
         for (let iz = 0; iz < 2; iz++) {
           const px = cx + (ix - 0.5) * (BLOCK / 2), pz = cz + (iz - 0.5) * (BLOCK / 2);
+          const sp = specials.find(q => q.bx === bx && q.bz === bz && q.ix === ix && q.iz === iz);
+          if (sp) { buildSpecial(scene, sp, px, pz); continue; }
           if (rnd() < 0.2) { trees.push([px, pz]); continue; }
           const w = 10 + rnd() * 6, d = 10 + rnd() * 6, h = 5 + rnd() * 14;
           houses.push({ x: px, z: pz, w, d, h });
