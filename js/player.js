@@ -7,7 +7,8 @@ import { game } from './state.js';
 export const player = { figure: makeFigure(), pos: new THREE.Vector3(0, 0, 5), speed: 12, vehicle: null, attackT: 0 };
 player.figure.position.copy(player.pos);
 
-export function initPlayer(scene) { scene.add(player.figure); }
+export function applyOutfit() { player.figure.children[0].material.color.setHex(game.shirt); }
+export function initPlayer(scene) { scene.add(player.figure); applyOutfit(); }
 
 export function updatePlayer(dt, inp, slow = 1) {
   if (player.vehicle || game.jailT > 0) return;
