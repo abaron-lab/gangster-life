@@ -1,0 +1,60 @@
+# GAME.md: Spielbeschreibung und Fortschritt
+
+## Idee in einem Satz
+Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man startet mit einem einfachen Kleinwagen, macht Beute bei Banken, Läden und Juwelieren, kauft Autos, Waffen und Upgrades und muss dabei Polizei, böse NPCs, Hunger und Durst überleben. Wie ein Verbrecherleben, nur als Cartoon.
+
+## Regeln und Entscheidungen
+- **Welt:** fiktive Kleinstadt (klein anfangen, später erweitern), Fluss, später Berge, Seilbahn, Strand/Meer.
+- **Auto:** Man kann nur **eigene** Autos öffnen ("Auto öffnen" erscheint in der Nähe). Fremde Autos klaut man, indem man den Fahrer K.O. schlägt. Geklaute Autos kann man verkaufen.
+- **Waffen:** müssen erst besorgt (geklaut oder gekauft) werden. Ohne Waffe kein Überfall. Kämpfen = auf die Figur tippen (Desktop: klicken). Mehrfach tippen = mehrfach schießen, mit Auto-Zielen.
+- **Geld:** Man trägt es in einer **Tasche mit festem Limit** (größere Taschen im Laden). Zuhause gibt es einen **Tresor**, dort ist das Geld sicher.
+- **Tod** (durch Beschuss oder tiefen Sturz): alle Waffen weg **und** etwa 25 % des Geldes in der Tasche weg (Wert später einstellbar). Der Tresor bleibt unberührt. Danach Respawn zuhause.
+- **Gefängnis:** Bei Festnahme verliert man die Waffen. Die Haftzeit kann man vorspulen.
+- **Hunger und Durst:** zwei Anzeigen. Sind sie leer, wird man langsamer. Essen und Trinken kauft man in Läden, Trinkwasser gibt es auch an Quellen.
+- **Polizei:** Fahndungslevel steigt bei Straftaten. Sieht die Polizei das Gesicht, wird man leichter verfolgt. Mit **Maske** wird man nicht erkannt.
+- **NPCs:** sitzen in Autos und laufen herum. Manche sind gut, manche böse und greifen den Spieler an.
+- **Läden:** Autohaus (Autos kaufen und verkaufen), Werkstatt (Upgrades), Waffenladen, Supermarkt (Essen, Trinken, Taschen, Masken, Schutzkleidung, Marken-Kleidung).
+- **Überfälle:** Bank, Supermarkt, Juwelier. Beute ist Bargeld oder Ware, die man verkaufen kann.
+- **Zeit:** Tag und Nacht, später Jahreszeiten.
+
+## Fortschritt (immer nur einen Schritt auf einmal)
+
+### Stufe 1: Kern (Tag 1)
+- [ ] 1. Projektgerüst: `index.html`, three.js lokal, leere Szene, läuft auf GitHub Pages
+- [ ] 2. Kleinstadt aus Blöcken: Straßen, Häuser, Boden
+- [ ] 3. Eingabe: Desktop und Touch, Kamera hinter dem Spieler
+- [ ] 4. Spielfigur läuft (Roblox-Figur aus Quadern)
+- [ ] 5. Eigenes Auto: "Auto öffnen", einsteigen, fahren, aussteigen
+- [ ] 6. Bank mit Waffe ausrauben, Geld in Tasche (Limit), Tresor zuhause
+- [ ] 7. Menü oben links (Waffen, Auto wechseln, Shop)
+- [ ] 8. Autohaus: Auto kaufen
+- [ ] 9. Tod und Respawn mit Verlust, Speichern in `localStorage`
+
+### Stufe 2: Ausbau (Tag 2 und 3)
+- [ ] 10. Verkehr und Passanten als NPCs, gute und böse
+- [ ] 11. Kämpfen per Tippen, Auto-Zielen, K.O.
+- [ ] 12. Fremde Autos klauen, Auto verkaufen
+- [ ] 13. Polizei mit Fahndungslevel und Verfolgung, Maske, Gefängnis
+- [ ] 14. Supermarkt und Juwelier ausrauben
+- [ ] 15. Werkstatt: Auto-Upgrades, Waffenladen, Taschen kaufen
+- [ ] 16. Hunger und Durst, Quelle
+- [ ] 17. Tag und Nacht
+- [ ] 18. Fluss mit Brücke
+
+### Stufe 3: Später, jeweils als kleiner Prototyp (ein Subagent pro Punkt)
+- [ ] Seilbahn über die Stadt (Gondel auf fester Linie, einsteigen und mitfahren)
+- [ ] Boote und Schiffe
+- [ ] Berge mit Fallschirm und Paraglider
+- [ ] Jahreszeiten (Optik: Herbst, Winter, Sommer)
+
+### Stufe 4: Wunschliste, ganz später
+- [ ] Flugzeuge und Flughafen
+- [ ] Surfen (wechselnde Wellen)
+- [ ] Skateboard und Skatepark
+- [ ] Basketball
+- [ ] Winter: Schlitten, Bäume fällen mit Axt, Schlittenmacher
+- [ ] Sommer: Touristen, Drachen im Herbst
+- [ ] Gesichtserkennung der Polizei feiner, Marken-Kleidung mit Werten
+
+## Offene Ideen und Feedback
+(Hier trägt Claude nach jedem Test das Feedback von Vater und Kind ein.)
