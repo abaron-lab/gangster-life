@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { game, carDef, WEAPONS } from './state.js';
+import { game, carDef, WEAPONS, SEASON_NAMES, seasonOf } from './state.js';
 import { player } from './player.js';
 import { spawnCar, car } from './car.js';
 import { specials } from './world.js';
@@ -16,6 +16,7 @@ function main() {
     { label: '🛒 Shop-Übersicht', run: () => openPanel('Läden', shops) },
     { label: '👜 Taschen', run: () => openPanel('Taschen', bags) },
     { label: game.mask ? '🎭 Maske: auf (unerkannt)' : '🎭 Maske: ab', sub: game.hasMask ? 'Antippen zum Wechseln' : 'Gibt es im Supermarkt', run: () => { if (game.hasMask) game.mask = !game.mask; else toast('Du hast noch keine Maske.'); } },
+    { label: '🍂 Jahreszeit: ' + SEASON_NAMES[seasonOf()], sub: 'Antippen = nächste Jahreszeit', run: () => { game.dayCount = (seasonOf() + 1) % 4 * 3; } },
     { label: showFps ? '📈 FPS-Anzeige: an' : '📈 FPS-Anzeige: aus', run: () => { showFps = !showFps; fpsEl.style.display = showFps ? 'block' : 'none'; } },
     { label: '🗑 Neues Spiel', sub: 'Löscht den Spielstand', run: () => { if (confirm('Wirklich alles löschen?')) resetGame(); } },
   ];

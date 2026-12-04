@@ -20,6 +20,7 @@ import { initGondola, updateGondola } from './gondola.js';
 import { initBoat, updateBoat } from './boat.js';
 import { buildMountains } from './mountains.js';
 import { initGlide, updateGlide } from './glide.js';
+import { initSeasons, updateSeasons } from './seasons.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -54,6 +55,7 @@ initNeeds();
 initGondola(scene);
 initBoat(scene);
 initGlide(scene);
+initSeasons(scene);
 initCombat(scene);
 
 function resize() {
@@ -77,6 +79,7 @@ renderer.setAnimationLoop(() => {
   updateCombat(dt, inp, camera);
   updateCamera(camera, player.pos, inp, (player.vehicle || player.riding) ? 16 : 12);
   updateDayNight(dt, scene, hemi, sun);
+  updateSeasons(dt);
   updateLife(dt);
   tickFps();
   tickPlaces(dt);

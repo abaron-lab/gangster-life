@@ -1,4 +1,4 @@
-import { game } from './state.js';
+import { game, SEASON_ICONS, seasonOf } from './state.js';
 import { input } from './input.js';
 
 // Bildschirm-Oberfläche: Geld, Hinweise, Kontext-Button, Auto-Tasten.
@@ -63,7 +63,7 @@ export function updateUI(dt) {
   hud.innerHTML = `<span class="pill">💰 ${Math.floor(game.money)}/${game.bag}</span>` +
     `<span class="pill">❤ ${Math.round(game.hp)}</span><span class="pill">🍔 ${Math.round(game.hunger)}</span><span class="pill">💧 ${Math.round(game.thirst)}</span>` +
     `<span class="pill">⭐ ${'★'.repeat(game.wanted)}${'☆'.repeat(5 - game.wanted)}</span>` +
-    `<span class="pill">🕒 ${h}:${String(m).padStart(2, '0')}</span>`;
+    `<span class="pill">🕒 ${h}:${String(m).padStart(2, '0')} ${SEASON_ICONS[seasonOf()]}</span>`;
 }
 
 // Fenster mit Auswahlzeilen. rowsFn() liefert [{label, sub, run, disabled}] und wird nach jedem Klick neu gelesen.

@@ -45,7 +45,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] Seilbahn über die Stadt (Gondel auf fester Linie, einsteigen und mitfahren)
 - [x] Boote und Schiffe
 - [x] Berge mit Fallschirm und Paraglider
-- [ ] Jahreszeiten (Optik: Herbst, Winter, Sommer)
+- [x] Jahreszeiten (Optik: Herbst, Winter, Sommer)
 
 ### Stufe 4: Wunschliste, ganz später
 - [ ] Flugzeuge und Flughafen

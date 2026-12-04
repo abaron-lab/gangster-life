@@ -8,7 +8,8 @@ const KEYS = [ // Stunde, Himmelsfarbe, Licht-Stärke
 ];
 const a = new THREE.Color(), b = new THREE.Color();
 export function updateDayNight(dt, scene, hemi, sun) {
-  game.time = (game.time + dt) % (24 * 60);
+  game.time += dt;
+  if (game.time >= 24 * 60) { game.time -= 24 * 60; game.dayCount++; }
   const h = game.time / 60;
   let i = 0; while (i < KEYS.length - 2 && h >= KEYS[i + 1][0]) i++;
   const [h0, c0, l0] = KEYS[i], [h1, c1, l1] = KEYS[i + 1];
