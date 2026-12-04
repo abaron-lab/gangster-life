@@ -12,6 +12,7 @@ import { loadGame } from './save.js';
 import { updateLife } from './life.js';
 import { initNPC, updateNPC } from './npc.js';
 import { initPolice, updatePolice } from './police.js';
+import { tickShops } from './shop.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -60,6 +61,7 @@ renderer.setAnimationLoop(() => {
   updateLife(dt);
   tickFps();
   tickPlaces(dt);
+  tickShops(dt);
   updateUI(dt);
   renderer.render(scene, camera);
 });

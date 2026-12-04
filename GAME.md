@@ -35,7 +35,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 - [x] 11. Kämpfen per Tippen, Auto-Zielen, K.O.
 - [x] 12. Fremde Autos klauen, Auto verkaufen
 - [x] 13. Polizei mit Fahndungslevel und Verfolgung, Maske, Gefängnis
-- [ ] 14. Supermarkt und Juwelier ausrauben
+- [x] 14. Supermarkt und Juwelier ausrauben
 - [ ] 15. Werkstatt: Auto-Upgrades, Waffenladen, Taschen kaufen
 - [ ] 16. Hunger und Durst, Quelle
 - [ ] 17. Tag und Nacht

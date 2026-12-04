@@ -1,8 +1,8 @@
-import { game, CARS, WEAPONS, BAGS, carDef, sellPrice } from './state.js';
+import { game, addWanted, CARS, WEAPONS, BAGS, carDef, sellPrice } from './state.js';
 import { spawnCar } from './car.js';
 import { player } from './player.js';
-import { toast, openPanel } from './ui.js';
-import { hasWeapon } from './places.js';
+import { toast, openPanel, closePanel } from './ui.js';
+import { hasWeapon, addLoot } from './places.js';
 
 // Läden. Jeder Laden öffnet ein Fenster mit Auswahlzeilen.
 const pay = price => {
@@ -28,7 +28,32 @@ function autohaus() {
 }
 const earn = n => { const room = game.bag - game.money, a = Math.min(room, n); game.money += a; game.safe += n - a; if (n > a) toast('Tasche voll, Rest kam in den Tresor.'); };
 
-const shops = { autohaus: ['Autohaus', autohaus] };
+// Überfälle: Supermarkt (Bargeld) und Juwelier (Ware, die ein Hehler kauft)
+const cool = {};
+export const tickShops = dt => { for (const k in cool) if (cool[k] > 0) cool[k] -= dt; };
+function robbery(id, label, secs, stars, run) {
+  return { label, sub: 'Brauchst eine Waffe. Die Polizei kommt!', run() {
+    if (!hasWeapon()) return toast('Ohne Waffe kein Überfall!');
+    if (cool[id] > 0) return toast('Hier gibt es gerade nichts zu holen.');
+    cool[id] = secs; addWanted(stars); run(); closePanel();
+  } };
+}
+const robSuper = () => robbery('super', '🔫 Kasse ausrauben', 75, 2, () => {
+  const got = addLoot(100 + Math.random() * 200);
+  toast(got > 0 ? `Beute: ${Math.floor(got)} Euro!` : 'Tasche voll! Beute bleibt liegen.');
+});
+const robJuwel = () => robbery('juwel', '💎 Juwelier ausrauben', 120, 3, () => {
+  const v = Math.floor(400 + Math.random() * 400); game.loot += v; toast(`Schmuck im Wert von ${v} € erbeutet! Verkauf ihn beim Hehler (Werkstatt).`, 4);
+});
+const hehler = () => ({ label: `💍 Schmuck verkaufen (Wert ${game.loot} €)`, sub: 'Der Hehler hinter der Werkstatt zahlt die Hälfte.', disabled: game.loot <= 0,
+  run() { const n = Math.floor(game.loot / 2); game.loot = 0; earn(n); toast(`Verkauft für ${n} €`); } });
+
+const shops = {
+  autohaus: ['Autohaus', autohaus],
+  supermarkt: ['Supermarkt', () => () => [robSuper()]],
+  juwelier: ['Juwelier', () => () => [robJuwel()]],
+  werkstatt: ['Werkstatt', () => () => [hehler()]],
+};
 
 export function shopAction(sp) {
   return { label: sp.name + ' betreten', run() {
