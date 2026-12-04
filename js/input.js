@@ -47,6 +47,7 @@ addEventListener('touchstart', e => {
   e.preventDefault();
 }, { passive: false });
 addEventListener('touchmove', e => {
+  if (e.target.closest('.ui')) return; // Menüs dürfen scrollen
   for (const t of e.changedTouches) {
     if (t.identifier === stick) setStick(t);
     else if (look && t.identifier === look.id) {

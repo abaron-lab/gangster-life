@@ -77,7 +77,7 @@ function drawPanel() {
   panel.innerHTML = `<div style="font-size:20px;font-weight:bold;margin-bottom:8px">${panelTitle}</div>`;
   for (const r of panelRows()) {
     const b = document.createElement('button');
-    b.className = 'btn'; b.style.cssText = 'position:static;display:block;width:100%;margin:6px 0;text-align:left;font-size:16px';
+    b.className = 'btn'; b.style.cssText = 'position:static;display:block;width:100%;margin:6px 0;text-align:left;font-size:16px;padding:8px 14px';
     b.innerHTML = r.label + (r.sub ? `<br><small style="opacity:.75">${r.sub}</small>` : '');
     if (r.disabled) b.style.opacity = .45;
     b.onclick = () => { if (r.run && !r.disabled) r.run(); if (panelRows) drawPanel(); };

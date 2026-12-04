@@ -58,3 +58,5 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 
 ## Offene Ideen und Feedback
 (Hier trägt Claude nach jedem Test das Feedback von Vater und Kind ein.)
+* Stand: Stufe 1 bis 3 sind gebaut. Noch auf dem iPhone/iPad zu testen: Joystick, Kontext-Button, Menü scrollen, Flüssigkeit der FPS (Menü > FPS-Anzeige).
+* Tipp zum Testen: Zuhause (Schublade) > Pistole > Bank überfallen > Geld im Tresor einzahlen.
