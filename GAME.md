@@ -20,7 +20,7 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 ## Fortschritt (immer nur einen Schritt auf einmal)
 
 ### Stufe 1: Kern (Tag 1)
-- [ ] 1. Projektgerüst: `index.html`, three.js lokal, leere Szene, läuft auf GitHub Pages
+- [x] 1. Projektgerüst: `index.html`, three.js lokal, leere Szene, läuft auf GitHub Pages
 - [ ] 2. Kleinstadt aus Blöcken: Straßen, Häuser, Boden
 - [ ] 3. Eingabe: Desktop und Touch, Kamera hinter dem Spieler
 - [ ] 4. Spielfigur läuft (Roblox-Figur aus Quadern)
