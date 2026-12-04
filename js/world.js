@@ -8,6 +8,7 @@ const STEP = BLOCK + ROAD;
 
 export const colliders = [];
 export const BOUND = 180;
+export const waterBoxes = []; // für Autos unpassierbar (Fluss)
 export const springs = [new THREE.Vector3(7.5, 0, -7.5), new THREE.Vector3(-7.5, 0, 7.5)];
 export const JAIL = { x: 140, z: -140 };
 
@@ -144,7 +145,7 @@ export function buildWorld(scene) {
 // Schiebt einen Kreis (Radius r) aus allen Gebäuden heraus. Gibt true bei Berührung.
 export function resolve(pos, r) {
   let hit = false;
-  for (const c of colliders) {
+  const push = c => {
     const cx = Math.max(c.minX, Math.min(pos.x, c.maxX));
     const cz = Math.max(c.minZ, Math.min(pos.z, c.maxZ));
     const dx = pos.x - cx, dz = pos.z - cz, d2 = dx * dx + dz * dz;
@@ -153,7 +154,9 @@ export function resolve(pos, r) {
       if (d2 > 1e-6) { const d = Math.sqrt(d2); pos.x = cx + dx / d * r; pos.z = cz + dz / d * r; }
       else pos.x = c.minX - r;
     }
-  }
+  };
+  for (const c of colliders) push(c);
+  if (r > 1.5) for (const c of waterBoxes) push(c);
   pos.x = Math.max(-BOUND, Math.min(BOUND, pos.x));
   pos.z = Math.max(-BOUND, Math.min(BOUND, pos.z));
   return hit;

@@ -15,6 +15,7 @@ import { initPolice, updatePolice } from './police.js';
 import { tickShops } from './shop.js';
 import { initNeeds, updateNeeds } from './needs.js';
 import { updateDayNight } from './daynight.js';
+import { buildRiver, updateRiver } from './river.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -37,6 +38,7 @@ sun.position.set(10, 20, 5);
 scene.add(sun);
 
 buildWorld(scene);
+buildRiver(scene);
 
 initPlayer(scene);
 initPlaces();
@@ -57,7 +59,7 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
   const inp = pollInput();
-  updatePlayer(dt, inp, updateNeeds(dt));
+  updatePlayer(dt, inp, updateNeeds(dt) * updateRiver(dt));
   updateCar(dt, inp);
   updateNPC(dt);
   updatePolice(dt);
