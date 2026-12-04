@@ -6,6 +6,7 @@ import { updateCamera } from './camera.js';
 import { initCar, updateCar } from './car.js';
 import { updateUI } from './ui.js';
 import { initPlaces, tickPlaces } from './places.js';
+import { tickFps } from './menu.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -42,6 +43,7 @@ renderer.setAnimationLoop(() => {
   updatePlayer(dt, inp);
   updateCar(dt, inp);
   updateCamera(camera, player.pos, inp, player.vehicle ? 16 : 12);
+  tickFps();
   tickPlaces(dt);
   updateUI(dt);
   renderer.render(scene, camera);

@@ -65,3 +65,25 @@ export function updateUI(dt) {
     `<span class="pill">⭐ ${'★'.repeat(game.wanted)}${'☆'.repeat(5 - game.wanted)}</span>` +
     `<span class="pill">🕒 ${h}:${String(m).padStart(2, '0')}</span>`;
 }
+
+// Fenster mit Auswahlzeilen. rowsFn() liefert [{label, sub, run, disabled}] und wird nach jedem Klick neu gelesen.
+const panel = el('div', 'panel');
+panel.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);max-height:80vh;overflow:auto;background:rgba(20,20,30,.92);border-radius:18px;padding:14px;display:none;z-index:10;touch-action:pan-y';
+let panelRows = null, panelTitle = '';
+export const panelOpen = () => panel.style.display === 'block';
+export function closePanel() { panel.style.display = 'none'; panelRows = null; }
+export function openPanel(title, rowsFn) { panelTitle = title; panelRows = rowsFn; drawPanel(); panel.style.display = 'block'; }
+function drawPanel() {
+  panel.innerHTML = `<div style="font-size:20px;font-weight:bold;margin-bottom:8px">${panelTitle}</div>`;
+  for (const r of panelRows()) {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.style.cssText = 'position:static;display:block;width:100%;margin:6px 0;text-align:left;font-size:16px';
+    b.innerHTML = r.label + (r.sub ? `<br><small style="opacity:.75">${r.sub}</small>` : '');
+    if (r.disabled) b.style.opacity = .45;
+    b.onclick = () => { if (r.run && !r.disabled) r.run(); if (panelRows) drawPanel(); };
+    panel.appendChild(b);
+  }
+  const c = document.createElement('button');
+  c.className = 'btn'; c.style.cssText = 'position:static;display:block;width:100%;margin-top:10px;background:rgba(224,64,64,.7)';
+  c.textContent = 'Schließen'; c.onclick = closePanel; panel.appendChild(c);
+}
