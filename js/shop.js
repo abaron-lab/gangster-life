@@ -82,7 +82,7 @@ const shops = {
 };
 
 export function shopAction(sp) {
-  return { label: sp.name + ' betreten', run() {
+  return { label: 'Am Tresen: ' + sp.name, run() {
     const s = shops[sp.id];
     if (!s) return toast(sp.name + ': kommt bald!');
     openPanel(s[0], s[1]());

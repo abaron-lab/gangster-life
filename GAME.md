@@ -58,12 +58,12 @@ Ein Singleplayer-Browserspiel (Roblox-Optik) in einer fiktiven Kleinstadt. Man s
 
 ### Stufe 5: Korrekturen und Häuser
 - [x] 19. Böse NPCs entschärft (Regler in `js/config.js`: Reichweite, Pause, Anzahl, Schaden)
-- [x] 20. Häuser begehbar: Tür, Innenraum mit Bett (heilen), Kühlschrank (essen), Truhe (Beute), Ausgang; drinnen versteckt man sich vor der Polizei. Bank, Autohaus & Co. behalten ihre Tür-Funktion.
+- [x] 20. Häuser begehbar: Tür, Innenraum mit Bett (heilen), Kühlschrank (essen), Truhe (Beute), Ausgang; drinnen versteckt man sich vor der Polizei. 
+- [x] 21. Auch Zuhause, Bank und alle Läden sind begehbar; ihre Funktion (Tresor, Überfall, Kaufen) ist drinnen am Tresen.
 
 ### Nächste Schritte (Vorschlag)
 - [ ] Missionen und Story: Aufträge vom Hehler (z. B. "Hol Paket", "Fahr Kurier"), kleine Geschichte mit Zielen
 - [ ] Polizei und Fahndung ausbauen: Roadblocks, Hubschrauber bei 5 Sternen, Verstecke (Häuser) nutzen, Bestechung
-- [ ] Bank, Läden und Zuhause auch von innen begehbar (Kasse, Tresorraum)
 - [ ] Speichern ausbauen: mehrere Spielstände, Position merken, Export
 - [ ] Sound: Motor, Schüsse, Sirenen, Musik (erst nach erster Berührung)
 - [ ] Performance auf iPhone: Instancing prüfen, Sichtweite/Nebel, FPS testen, Pixel-Ratio

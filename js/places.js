@@ -3,6 +3,7 @@ import { player } from './player.js';
 import { specials } from './world.js';
 import { registerAction, toast } from './ui.js';
 import { shopAction } from './shop.js';
+import { enterSpecial } from './house.js';
 
 // Orte an der Hauptstraße: Zuhause, Bank usw. Aktion erscheint an der Tür.
 let bankCooldown = 0;
@@ -44,7 +45,9 @@ export function initPlaces() {
     if (player.vehicle || player.riding) return null;
     for (const sp of specials) {
       if (!sp.door || player.pos.distanceTo(sp.door) > 5) continue;
-      return (handlers[sp.id] || (() => shopAction(sp)))();
+      return { label: sp.name + ' betreten', run: () => enterSpecial(sp) };
     }
   });
 }
+// Die eigentliche Funktion des Ortes (wird drinnen am Tresen benutzt).
+export const specialAction = sp => (handlers[sp.id] || (() => shopAction(sp)))();
