@@ -7,6 +7,7 @@ import { initCar, updateCar } from './car.js';
 import { updateUI } from './ui.js';
 import { initPlaces, tickPlaces } from './places.js';
 import { tickFps } from './menu.js';
+import { interior } from './interior-state.js';
 import { game } from './state.js';
 import { loadGame } from './save.js';
 import { updateLife } from './life.js';
@@ -21,6 +22,7 @@ import { initBoat, updateBoat } from './boat.js';
 import { buildMountains } from './mountains.js';
 import { initGlide, updateGlide } from './glide.js';
 import { initSeasons, updateSeasons } from './seasons.js';
+import { initHouses, clampCameraInside } from './house.js';
 import { initCombat, updateCombat } from './combat.js';
 window.__game = game; // zum Testen
 loadGame();
@@ -57,6 +59,7 @@ initBoat(scene);
 initGlide(scene);
 initSeasons(scene);
 initCombat(scene);
+initHouses(scene);
 
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -77,7 +80,8 @@ renderer.setAnimationLoop(() => {
   updateNPC(dt);
   updatePolice(dt);
   updateCombat(dt, inp, camera);
-  updateCamera(camera, player.pos, inp, (player.vehicle || player.riding) ? 16 : 12);
+  updateCamera(camera, player.pos, inp, (player.vehicle || player.riding) ? 16 : interior.on ? 7 : 12);
+  clampCameraInside(camera);
   updateDayNight(dt, scene, hemi, sun);
   updateSeasons(dt);
   updateLife(dt);

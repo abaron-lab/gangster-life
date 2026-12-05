@@ -4,6 +4,7 @@ import { specials } from './world.js';
 import { car } from './car.js';
 import { toast, showCarControls } from './ui.js';
 import { saveGame } from './save.js';
+import { forceOutside } from './house.js';
 
 // Leben, Tod und Respawn zuhause.
 let koT = 0;
@@ -18,6 +19,7 @@ export function damagePlayer(n) {
   if (game.hp <= 0) die('Du bist K.O.!');
 }
 export function die(msg) {
+  forceOutside();
   const lost = Math.floor(game.money * LOSS);
   game.money -= lost; game.weapons = []; game.hp = 100; game.wanted = 0;
   player.vehicle = null; player.riding = null; player.figure.visible = true; car.speed = 0; showCarControls(false);

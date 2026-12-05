@@ -3,6 +3,7 @@ import { game, carDef, WEAPONS, SEASON_NAMES, seasonOf } from './state.js';
 import { player } from './player.js';
 import { spawnCar, car } from './car.js';
 import { specials } from './world.js';
+import { interior } from './interior-state.js';
 import { resetGame } from './save.js';
 import { menuBtn, openPanel, closePanel, panelOpen, toast, fpsEl } from './ui.js';
 
@@ -24,7 +25,7 @@ function main() {
 const cars = () => game.ownedCars.map(id => ({
   label: carDef(id).name + (id === game.carId ? ' ✔' : ''), sub: 'Das Auto steht dann vor dir.',
   run() {
-    if (player.vehicle) return toast('Erst aussteigen!');
+    if (player.vehicle || interior.on) return toast('Erst aussteigen!');
     game.carId = id;
     const a = player.figure.rotation.y;
     spawnCar(id, player.pos.x + Math.sin(a) * 7, player.pos.z + Math.cos(a) * 7, a);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { interior } from './interior-state.js';
 
 // Kleinstadt aus Blöcken: Straßen im Raster, Häuser, Bäume, Boden.
 const BLOCK = 40;   // Größe eines Häuserblocks
@@ -15,6 +16,7 @@ export function heightAt(x, z) {
   for (const m of mountains) { const d = Math.hypot(x - m.x, z - m.z); if (d < m.R) h = Math.max(h, m.H * (1 - d / m.R)); }
   return h;
 }
+export const houseDoors = []; // begehbare Häuser: { id, door (Punkt vor der Tür), ... }
 export const waterBoxes = []; // für Autos unpassierbar (Fluss)
 export const springs = [new THREE.Vector3(7.5, 0, -7.5), new THREE.Vector3(-7.5, 0, 7.5)];
 export const JAIL = { x: 140, z: -140 };
@@ -97,7 +99,7 @@ export function buildWorld(scene) {
           if (sp) { buildSpecial(scene, sp, px, pz); continue; }
           if (rnd() < 0.2) { trees.push([px, pz]); continue; }
           const w = 10 + rnd() * 6, d = 10 + rnd() * 6, h = 5 + rnd() * 14;
-          houses.push({ x: px, z: pz, w, d, h });
+          houses.push({ x: px, z: pz, w, d, h, fx: ix === 0 ? -1 : 1 });
         }
       }
     }
@@ -116,6 +118,13 @@ export function buildWorld(scene) {
     rm.setMatrixAt(i, m);
     rm.setColorAt(i, col.setHex(0x8a4b3a));
   });
+  const dm = new THREE.InstancedMesh(boxGeo, new THREE.MeshLambertMaterial({ color: 0x4a2f1a }), houses.length);
+  houses.forEach((h, i) => {
+    m.compose(new THREE.Vector3(h.x + h.fx * (h.w / 2 + 0.1), 1.8, h.z), new THREE.Quaternion(), new THREE.Vector3(0.3, 3.4, 2.4));
+    dm.setMatrixAt(i, m);
+    houseDoors.push({ id: i, door: new THREE.Vector3(h.x + h.fx * (h.w / 2 + 2.5), 0, h.z), fx: h.fx, rich: rnd() < 0.2, chestT: 0, fridgeT: 0 });
+  });
+  scene.add(dm);
   houses.forEach(h => colliders.push({ minX: h.x - h.w / 2, maxX: h.x + h.w / 2, minZ: h.z - h.d / 2, maxZ: h.z + h.d / 2 }));
   roofMesh = rm;
   scene.add(hm, rm);
@@ -154,6 +163,7 @@ export function buildWorld(scene) {
 // Schiebt einen Kreis (Radius r) aus allen Gebäuden heraus. Gibt true bei Berührung.
 export function resolve(pos, r) {
   let hit = false;
+  const inside = interior.on;
   const push = c => {
     const cx = Math.max(c.minX, Math.min(pos.x, c.maxX));
     const cz = Math.max(c.minZ, Math.min(pos.z, c.maxZ));
@@ -164,6 +174,7 @@ export function resolve(pos, r) {
       else pos.x = c.minX - r;
     }
   };
+  if (inside) { for (const c of interior.colliders) push(c); return hit; }
   for (const c of colliders) push(c);
   if (r > 1.5) for (const c of waterBoxes) push(c);
   pos.x = Math.max(-BOUND, Math.min(BOUND, pos.x));

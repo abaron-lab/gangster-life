@@ -6,6 +6,8 @@ import { resolve, specials, JAIL } from './world.js';
 import { makeCarMesh } from './car.js';
 import { toast } from './ui.js';
 import { saveGame } from './save.js';
+import { interior } from './interior-state.js';
+import { forceOutside } from './house.js';
 
 // Polizei: Fahndungslevel (Sterne), Streifenwagen jagen, Festnahme, Gefängnis.
 const cops = [];
@@ -35,7 +37,7 @@ function makeCop() {
 export function initPolice(scene) { sceneRef = scene; }
 
 function arrest() {
-  game.weapons = []; game.jailT = 20 + 10 * game.wanted; game.wanted = 0;
+  forceOutside(); game.weapons = []; game.jailT = 20 + 10 * game.wanted; game.wanted = 0;
   player.vehicle = null; player.riding = null; player.figure.visible = true; car.speed = 0; arrestT = 0;
   player.pos.set(JAIL.x, 0, JAIL.z); player.figure.position.copy(player.pos);
   for (const c of cops) sceneRef.remove(c.mesh); cops.length = 0;
@@ -63,6 +65,7 @@ export function updatePolice(dt) {
   let seen = false, close = false;
   blink += dt;
   for (const c of cops) {
+    if (interior.on) { c.speed = 0; continue; } // drinnen sicher versteckt
     const d = player.pos.clone().sub(c.pos); d.y = 0; const dist = d.length();
     if (dist < sight) seen = true;
     const chase = game.crimeAgo < 15 || dist < sight;

@@ -5,6 +5,8 @@ import { resolve } from './world.js';
 import { player } from './player.js';
 import { damagePlayer } from './life.js';
 import { toast } from './ui.js';
+import { NPC } from './config.js';
+import { interior } from './interior-state.js';
 
 // NPCs: Passanten (gut oder böse) und Verkehr auf dem Straßenraster.
 export const peds = [], traffic = [];
@@ -16,7 +18,7 @@ let sceneRef;
 function spawnPed(evil) {
   const f = makeFigure(evil ? 0xb02020 : pick([0x3b82f6, 0x6abf4b, 0xf0a030, 0xb58fd6, 0xeeeeee]),
     evil ? 0x222222 : 0x2b3a67, pick([0xffd9a0, 0xe0ac69, 0x8d5524]));
-  const p = { kind: 'ped', evil, figure: f, pos: new THREE.Vector3(), target: new THREE.Vector3(), hp: 3, ko: 0, hitCd: 0 };
+  const p = { kind: 'ped', evil, figure: f, pos: new THREE.Vector3(), target: new THREE.Vector3(), hp: 3, ko: 0, hitCd: 0, calm: rand(10, 30), provoked: 0, chasing: false, chaseT: 0 };
   const c = pick(ROADS);
   p.pos.set(Math.random() < .5 ? c + pick([-7, 7]) : rand(-100, 100), 0, rand(-100, 100));
   if (Math.random() < .5) { p.pos.set(rand(-100, 100), 0, c + pick([-7, 7])); }
@@ -51,23 +53,29 @@ function spawnTraffic() {
 
 export function initNPC(scene) {
   sceneRef = scene;
-  for (let i = 0; i < 12; i++) spawnPed(i % 3 === 0);
+  for (let i = 0; i < 12; i++) spawnPed(i % NPC.EVIL_EVERY === 0);
   for (let i = 0; i < 7; i++) spawnTraffic();
 }
 
 function updatePed(p, dt) {
-  if (p.ko > 0) { p.ko -= dt; if (p.ko <= 0) { p.hp = 3; p.figure.rotation.x = 0; p.figure.position.y = 0; } return; }
-  p.hitCd -= dt;
+  if (p.ko > 0) { p.ko -= dt; if (p.ko <= 0) { p.hp = 3; p.figure.rotation.x = 0; p.figure.position.y = 0; } p.chasing = false; return; }
+  p.hitCd -= dt; p.calm -= dt; p.provoked -= dt;
   const toP = player.pos.clone().sub(p.pos); toP.y = 0; const dist = toP.length();
   let goal = p.target, speed = 4;
-  if (p.evil && !player.vehicle && dist < 28) { goal = player.pos; speed = 7; }
+  if (p.evil) {
+    const range = p.provoked > 0 ? NPC.PROVOKED_RANGE : NPC.AGGRO_RANGE;
+    const may = !player.vehicle && !interior.on && p.calm <= 0;
+    if (!p.chasing && may && dist < range && peds.filter(q => q.chasing).length < NPC.MAX_ATTACKERS) { p.chasing = true; p.chaseT = 0; }
+    if (p.chasing && (!may || (p.chaseT += dt) > NPC.CHASE_MAX_TIME)) { p.chasing = false; p.calm = NPC.COOLDOWN; }
+    if (p.chasing) { goal = player.pos; speed = NPC.CHASE_SPEED; }
+  }
   const d = goal.clone().sub(p.pos); d.y = 0; const len = d.length();
   if (len < 1.5 && goal === p.target) newTarget(p);
   else if (len > .1) {
     d.divideScalar(len);
     if (p.evil && goal === player.pos && len < 2) {
       speed = 0;
-      if (p.hitCd <= 0) { p.hitCd = 1.4; damagePlayer(10); toast('Autsch! Ein Rowdy schlägt dich!', 1.2); }
+      if (p.hitCd <= 0) { p.hitCd = NPC.HIT_INTERVAL; damagePlayer(NPC.DAMAGE); toast('Autsch! Ein Rowdy schlägt dich!', 1.2); p.chasing = false; p.calm = NPC.COOLDOWN; }
     }
     p.pos.addScaledVector(d, speed * dt);
     if (resolve(p.pos, 0.8)) newTarget(p);

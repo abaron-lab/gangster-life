@@ -7,6 +7,7 @@ import { setKO } from './figure.js';
 import { addLoot } from './places.js';
 import { stealCar } from './car.js';
 import { registerAction } from './ui.js';
+import { interior } from './interior-state.js';
 
 // Kämpfen: Tippen/Klicken auf eine Figur. Ohne Treffer: Auto-Zielen auf den nächsten Gegner.
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -46,7 +47,7 @@ function knockOut(o) {
   else { o.ko = 1e9; o.speed = 0; o.driver.visible = false; toast('Fahrer K.O.! Du kannst das Auto klauen.', 3); }
 }
 function hit(o, dmg) {
-  o.hp = (o.hp ?? 3) - dmg; o.hitFlash = 0.2;
+  o.hp = (o.hp ?? 3) - dmg; o.hitFlash = 0.2; o.provoked = 15; if (o.kind === 'ped') o.calm = 0;
   if (o.hp <= 0) { if (o.kind === 'car' || !o.evil) addWanted(1); knockOut(o); }
 }
 function attack(target) {
@@ -73,7 +74,7 @@ export function updateCombat(dt, inp, camera) {
   cd -= dt;
   if (tracer.userData.t > 0 && (tracer.userData.t -= dt) <= 0) tracer.visible = false;
   for (const o of [...peds, ...traffic]) if (o.hitFlash > 0) o.hitFlash -= dt;
-  if (!inp.taps.length) return;
+  if (!inp.taps.length || interior.on) return;
   const tap = inp.taps[inp.taps.length - 1];
   if (cd > 0 || player.vehicle || player.riding || game.jailT > 0) return;
   ndc.set(tap.x / innerWidth * 2 - 1, -(tap.y / innerHeight) * 2 + 1);
